@@ -175,7 +175,14 @@ npm.cmd run package
 - `npm.cmd run build`：做语法检查
 - `npm.cmd run package`：生成 VSIX
 
-## 7. 已知限制
+## 7. 发布到 GitHub
+
+如果你准备把当前项目发布成公开仓库，可以参考：
+
+- 发布说明：[docs/PUBLISH.md](docs/PUBLISH.md)
+- 自动发布脚本：[`tools/publish-github.cmd`](tools/publish-github.cmd)
+
+## 8. 已知限制
 
 当前版本是一个可用原型，不是完整 CommonMark / Obsidian 编辑器实现。下面这些点需要提前知道：
 
@@ -185,14 +192,14 @@ npm.cmd run package
 - 图片搜索目前只覆盖“当前目录 + 工作区 basename 搜索”的常见场景
 - 没有发布到 VS Code Marketplace，目前主要通过 VSIX 安装
 
-## 8. 适用场景
+## 9. 适用场景
 
 - 个人知识库笔记
 - 研究报告 / 技术文档草稿
 - Obsidian 仓库里的 Markdown 内容浏览与轻编辑
 - 想在 VS Code / Antigravity 里获得更接近 Obsidian Live Preview 的体验
 
-## 9. 参考与借鉴
+## 10. 参考与借鉴
 
 - Obsidian Nord 配色参考：
   [insanum/obsidian_nord](https://github.com/insanum/obsidian_nord)
@@ -202,12 +209,12 @@ npm.cmd run package
 
 当前版本没有直接引入这些依赖，原因是本项目优先保持“无额外 npm 依赖、可在受限环境直接构建”的形态。
 
-## 10. 版本记录与贡献
+## 11. 版本记录与贡献
 
 - 版本记录：[CHANGELOG.md](CHANGELOG.md)
 - 贡献方式：[CONTRIBUTING.md](CONTRIBUTING.md)
 - 授权协议：[LICENSE](LICENSE)
 
-## 11. License
+## 12. License
 
 MIT
