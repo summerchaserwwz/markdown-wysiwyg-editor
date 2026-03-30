@@ -1,0 +1,8 @@
+﻿# Keep Windows batch scripts in CRLF for direct double-click execution.
+*.cmd text eol=crlf
+
+# Source and docs remain regular text files.
+*.md text
+*.cjs text
+*.css text
+*.json text

@@ -1,14 +1,21 @@
 ﻿# 安装说明
 
-这个项目已经整理成可分发结构，推荐优先使用 `output` 目录中的一键脚本安装。
+这个项目目前通过 VSIX 安装，支持：
 
-## 1. 先生成最新安装包
+- Antigravity
+- 标准 VS Code
 
-在下面目录执行：
+如果你只是想“尽快装上看看效果”，推荐直接使用仓库根目录 `output/` 下的一键脚本。
 
-`E:\codex_playground\sessions\2026-03-30-markdown-live-preview-nord-distribution\extension`
+## 1. 先生成最新 VSIX
 
-运行：
+进入扩展目录：
+
+```bat
+cd /d extension
+```
+
+执行：
 
 ```bat
 npm.cmd test
@@ -16,72 +23,93 @@ npm.cmd run build
 npm.cmd run package
 ```
 
-生成后的安装包位于：
+生成后的安装包会输出到：
 
-`E:\codex_playground\sessions\2026-03-30-markdown-live-preview-nord-distribution\output`
+`..\output\`
 
 ## 2. 安装到 Antigravity
 
-方式一：直接双击运行：
+### 方式一：双击脚本
+
+直接运行：
 
 `output\install-antigravity.cmd`
 
-方式二：手动命令安装：
+### 方式二：命令行安装
 
 ```bat
-C:\Users\wwz\AppData\Local\Programs\Antigravity\bin\antigravity.cmd --install-extension E:\codex_playground\sessions\2026-03-30-markdown-live-preview-nord-distribution\output\vscode-markdown-wysiwyg-editor-0.1.0.vsix --force
+C:\Users\wwz\AppData\Local\Programs\Antigravity\bin\antigravity.cmd --install-extension output\vscode-markdown-wysiwyg-editor-0.1.0.vsix --force
 ```
 
 安装完成后：
 
-1. 重新打开 Antigravity，或执行 `Developer: Reload Window`
+1. 执行 `Developer: Reload Window`
 2. 打开任意 `.md` 文件
-3. 如提示打开方式，选择 `Markdown WYSIWYG Editor`
-
-Antigravity 的用户扩展目录是：
-
-`C:\Users\wwz\.antigravity\extensions`
+3. 如果没有自动接管，执行 `Reopen With...`
+4. 选择 `Markdown WYSIWYG Editor`
 
 ## 3. 安装到标准 VS Code
 
-方式一：直接双击运行：
+### 方式一：双击脚本
+
+直接运行：
 
 `output\install-vscode.cmd`
 
-方式二：手动命令安装：
+### 方式二：命令行安装
 
 ```bat
-code.cmd --install-extension E:\codex_playground\sessions\2026-03-30-markdown-live-preview-nord-distribution\output\vscode-markdown-wysiwyg-editor-0.1.0.vsix --force
+code.cmd --install-extension output\vscode-markdown-wysiwyg-editor-0.1.0.vsix --force
 ```
 
 安装完成后：
 
-1. 重新打开 VS Code，或执行 `Developer: Reload Window`
+1. 执行 `Developer: Reload Window`
 2. 打开任意 `.md` 文件
-3. 如提示打开方式，选择 `Markdown WYSIWYG Editor`
+3. 如果没有自动接管，执行 `Reopen With...`
+4. 选择 `Markdown WYSIWYG Editor`
 
-标准 VS Code 的用户扩展目录通常是：
+## 4. 升级已有版本
 
-`C:\Users\wwz\.vscode\extensions`
+如果你之前已经装过旧版本：
 
-## 4. 常见问题
+1. 重新执行 `npm.cmd run package`
+2. 再运行对应安装脚本
+3. 最后执行 `Developer: Reload Window`
 
-### 看不到插件
+安装脚本会优先安装当前 `output\` 目录里最新的同名 VSIX。
+
+## 5. 常见问题
+
+### 5.1 看不到插件
 
 - 先执行 `Developer: Reload Window`
 - 再去扩展面板搜索 `Markdown WYSIWYG Editor`
-- 再打开 `.md` 文件，使用 `打开方式...`
+- 再打开 `.md` 文件，使用 `Reopen With...`
 
-### 安装了但还是原生预览
+### 5.2 安装了但还是原生预览
 
 - 执行 `Reopen With...`
 - 选择 `Markdown WYSIWYG Editor`
-- 或先卸载旧版后再执行安装脚本
+- 如果还有旧版本，先卸载旧版再重装
 
-### output 目录里有多个包
+### 5.3 图片显示不出来
 
-新版打包脚本会清理同名旧版本 `.vsix`。如果仍看到多个历史包，删掉旧包后重新执行：
+优先检查：
 
-```bat
-npm.cmd run package
+- 图片是否在当前文档目录或当前工作区中
+- 是否使用了标准 Markdown 图片路径
+- 如果是 Obsidian 风格 `![[image.png]]`，文件是否确实存在于工作区
+
+### 5.4 大纲没出现
+
+右侧大纲只会在文档里存在 Markdown 标题时显示内容。至少写一个：
+
+```md
+# 标题
 ```
+
+## 6. 推荐继续阅读
+
+- 项目总览：[README.md](../README.md)
+- 详细使用说明：[USAGE.md](USAGE.md)

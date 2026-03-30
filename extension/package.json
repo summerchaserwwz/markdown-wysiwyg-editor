@@ -4,7 +4,24 @@
   "description": "Continuous live preview Markdown editor for VS Code and Antigravity with Nord and One Dark styling.",
   "version": "0.1.0",
   "publisher": "codex-local",
+  "author": "summerchaserwwz",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/summerchaserwwz/markdown-wysiwyg-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/summerchaserwwz/markdown-wysiwyg-editor/issues"
+  },
+  "homepage": "https://github.com/summerchaserwwz/markdown-wysiwyg-editor#readme",
+  "keywords": [
+    "markdown",
+    "wysiwyg",
+    "obsidian",
+    "live-preview",
+    "antigravity",
+    "vscode"
+  ],
   "engines": {
     "vscode": "^1.100.0"
   },
