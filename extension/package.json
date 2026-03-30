@@ -1,0 +1,37 @@
+﻿{
+  "name": "vscode-markdown-wysiwyg-editor",
+  "displayName": "Markdown WYSIWYG Editor",
+  "description": "Continuous live preview Markdown editor for VS Code and Antigravity with Nord and One Dark styling.",
+  "version": "0.1.0",
+  "publisher": "codex-local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCustomEditor:mdWysiwyg.editor"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "mdWysiwyg.editor",
+        "displayName": "Markdown WYSIWYG Editor",
+        "priority": "default",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/verify-syntax.cjs",
+    "package": "node scripts/package-vsix.cjs",
+    "test": "node --test src/test/*.test.cjs"
+  }
+}

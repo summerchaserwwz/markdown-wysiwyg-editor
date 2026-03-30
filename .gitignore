@@ -1,0 +1,11 @@
+﻿# Root repository ignores
+.DS_Store
+Thumbs.db
+
+# Editor and dependency caches
+.vscode/
+extension/node_modules/
+
+# Generated package artifacts
+output/*.vsix
+output/.vsix-stage/
