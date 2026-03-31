@@ -1,90 +1,113 @@
 ﻿# 发布到 GitHub
 
-这份文档说明如何把当前仓库作为公开开源项目发布到 GitHub。
+本文档说明如何把当前项目发布为 GitHub 开源仓库，并使用 SSH 作为 Git 传输协议。
 
 ## 1. 前提条件
 
-在执行发布前，请确认：
+请先确认：
 
 - 已安装 Git
 - 已安装 GitHub CLI：`gh`
-- 当前终端能够访问 `github.com`
-- 已完成 GitHub 登录：`gh auth login`
+- 已配置 GitHub SSH Key
+- 当前终端可以访问 `github.com`
+- 已完成 GitHub CLI 登录
 
-如果 `gh auth login` 报连接错误，而不是权限错误，通常说明当前终端 DNS / 网络到 GitHub 不通。
-
-## 2. 当前仓库状态
-
-这个项目已经整理成独立 Git 仓库，并且提交历史按“源码基线 / 开源仓库文档”拆开。
-
-推荐在仓库根目录执行：
+推荐登录方式：
 
 ```bat
-git log --oneline
-git status --short
+gh auth login --hostname github.com --git-protocol ssh --web
 ```
 
-确认工作区干净后再推送。
+登录完成后建议验证：
 
-## 3. 自动发布脚本
+```bat
+gh auth status
+ssh -T git@github.com
+```
 
-仓库根目录提供了：
+## 2. 当前项目目录
+
+当前独立项目目录为：
+
+`E:\codex_playground\sessions\2026-03-30-markdown-live-preview-nord-distribution`
+
+请务必在这个目录里执行 GitHub 发布，而不是在外层工作区根目录执行。
+
+## 3. 发布前检查
+
+进入仓库根目录：
+
+```bat
+cd /d E:\codex_playground\sessions\2026-03-30-markdown-live-preview-nord-distribution
+```
+
+检查状态：
+
+```bat
+git status --short
+git log --oneline -5
+```
+
+如果工作区不干净，请先提交。
+
+## 4. 自动创建仓库并推送
+
+仓库根目录提供：
 
 `tools\publish-github.cmd`
 
-默认会创建名为：
+默认创建公开仓库：
 
 `markdown-wysiwyg-editor`
-
-的公共 GitHub 仓库。
 
 执行方式：
 
 ```bat
-cd /d E:\codex_playground\sessions\2026-03-30-markdown-live-preview-nord-distribution
 tools\publish-github.cmd
 ```
 
-如果你想自定义仓库名：
+如果要指定仓库名：
 
 ```bat
-tools\publish-github.cmd my-custom-repo-name
+tools\publish-github.cmd your-repo-name
 ```
 
-## 4. 脚本会做什么
-
-脚本会按顺序执行：
+脚本会完成：
 
 1. 检查 `gh` 是否存在
-2. 检查是否已经 `gh auth login`
-3. 检查当前目录是否是 Git 仓库
-4. 如果已有 `origin`，则直接推送
-5. 如果没有 `origin`，则创建一个新的 GitHub 公共仓库并推送
+2. 检查 `gh auth status`
+3. 检查当前目录是否为 Git 仓库
+4. 如果没有 `origin`，创建公开 GitHub 仓库
+5. 自动切换远程地址为 SSH
+6. 推送 `main` 分支
 
 ## 5. 手动发布方式
 
-如果你不想用脚本，也可以手动执行：
+如果你不想使用脚本，也可以手动执行：
 
 ```bat
-gh auth login
-gh repo create markdown-wysiwyg-editor --public --source . --remote origin --push
+gh auth login --hostname github.com --git-protocol ssh --web
+gh repo create markdown-wysiwyg-editor --public --source . --remote origin
+git remote set-url origin git@github.com:summerchaserwwz/markdown-wysiwyg-editor.git
+git push -u origin main
 ```
 
-## 6. 推送后建议检查
+## 6. 推送完成后检查
 
-推送成功后，建议检查：
+推送成功后建议检查：
 
-- README 是否正常显示
-- License 是否被 GitHub 正确识别
-- `docs/INSTALL.md`、`docs/USAGE.md`、`CONTRIBUTING.md` 是否能正常打开
-- 仓库首页是否已经显示为公开仓库
+- GitHub 首页 README 显示正常
+- License 被 GitHub 正确识别
+- `docs/INSTALL.md`、`docs/USAGE.md`、`docs/PUBLISH.md`、`docs/RELEASE.md` 均可正常打开
+- 仓库默认分支是 `main`
+- 远程地址已经是 SSH 格式
 
-## 7. 当前环境里的实际阻塞
+## 7. 后续创建 Release
 
-如果你正在和我使用同一个 Codex 终端环境，当前环境可能会遇到下面这种错误：
+源码推送完成后，可以继续执行：
 
-- `gh auth login` 连接不到 `github.com`
-- `git ls-remote https://github.com/...` 提示 `getaddrinfo() thread failed to start`
-- `nslookup github.com` 无响应
+```bat
+tools\create-release.cmd
+```
 
-这说明问题在终端的网络 / DNS，不在项目本身。
+详细说明见 [RELEASE.md](RELEASE.md)。
