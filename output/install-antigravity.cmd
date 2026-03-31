@@ -5,6 +5,7 @@ set "SCRIPT_DIR=%~dp0"
 set "VSIX_FILE="
 set "RESOLVED_USERPROFILE=%USERPROFILE%"
 set "RESOLVED_LOCALAPPDATA=%LocalAppData%"
+set "INSTALL_LOG=%TEMP%\markdown-wysiwyg-antigravity-install.log"
 
 if not defined RESOLVED_USERPROFILE (
   set "RESOLVED_USERPROFILE=%HOMEDRIVE%%HOMEPATH%"
@@ -47,14 +48,31 @@ if not exist "%ANTIGRAVITY_CMD%" (
   exit /b 1
 )
 
-call "%ANTIGRAVITY_CMD%" --install-extension "%VSIX_FILE%" --force
+call "%ANTIGRAVITY_CMD%" --install-extension "%VSIX_FILE%" --force > "%INSTALL_LOG%" 2>&1
+set "INSTALL_EXIT_CODE=%errorlevel%"
+
+if exist "%INSTALL_LOG%" type "%INSTALL_LOG%"
+
+if not "%INSTALL_EXIT_CODE%"=="0" (
+  goto handle_failed_install
+)
+
+goto install_done
+
+:handle_failed_install
+findstr /c:"was successfully installed." "%INSTALL_LOG%" >nul 2>nul
 if errorlevel 1 (
   echo [ERROR] Antigravity 安装失败
-  exit /b %errorlevel%
+  if exist "%INSTALL_LOG%" del /q "%INSTALL_LOG%" >nul 2>nul
+  exit /b %INSTALL_EXIT_CODE%
 )
+
+:install_done
 
 echo.
 echo [OK] 已安装到 Antigravity: %VSIX_FILE%
 echo [TIP] 请回到 Antigravity 执行 "Developer: Reload Window" 后再打开 Markdown 文件查看效果。
+
+if exist "%INSTALL_LOG%" del /q "%INSTALL_LOG%" >nul 2>nul
 
 endlocal
