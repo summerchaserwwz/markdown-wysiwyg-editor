@@ -2,7 +2,7 @@
   "name": "vscode-markdown-wysiwyg-editor",
   "displayName": "Markdown WYSIWYG Editor",
   "description": "Continuous live preview Markdown editor for VS Code and Antigravity with Nord and One Dark styling.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "codex-local",
   "author": "summerchaserwwz",
   "license": "MIT",

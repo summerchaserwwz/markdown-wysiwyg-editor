@@ -28,6 +28,6 @@ test("package.json 默认接管 Markdown 文件打开方式", () => {
 test("package.json 使用可分发版本号并保留打包脚本", () => {
   const packageJson = readExtensionPackageJson();
 
-  assert.equal(packageJson.version, "0.1.0");
+  assert.equal(packageJson.version, "0.1.1");
   assert.equal(packageJson.scripts?.package, "node scripts/package-vsix.cjs");
 });
