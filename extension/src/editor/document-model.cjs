@@ -49,7 +49,24 @@ function applyBlockEdit(markdown, blockId, raw) {
   return composeMarkdownFromBlocks(nextBlocks);
 }
 
+/**
+ * 用整篇 Raw Markdown 替换当前文档内容。
+ * @param {string} markdown
+ * @param {string} nextMarkdown
+ * @returns {string}
+ */
+function applyDocumentEdit(markdown, nextMarkdown) {
+  const normalizedNextMarkdown = String(nextMarkdown || "").replace(/\r\n?/g, "\n");
+
+  if (normalizedNextMarkdown === markdown) {
+    return markdown;
+  }
+
+  return normalizedNextMarkdown;
+}
+
 module.exports = {
+  applyDocumentEdit,
   applyBlockEdit,
   createPreviewModel
 };

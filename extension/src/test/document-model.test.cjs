@@ -2,6 +2,7 @@
 const assert = require("node:assert/strict");
 
 const {
+  applyDocumentEdit,
   applyBlockEdit,
   createPreviewModel
 } = require("../editor/document-model.cjs");
@@ -32,4 +33,17 @@ test("applyBlockEdit 找不到块时保留原文", () => {
   const markdown = "# 标题\n\n正文";
 
   assert.equal(applyBlockEdit(markdown, "missing-block", "不会生效"), markdown);
+});
+
+test("applyDocumentEdit 在 Raw 模式下替换整篇 Markdown 并统一换行符", () => {
+  const markdown = "# 标题\r\n\r\n正文";
+  const nextMarkdown = applyDocumentEdit(markdown, "# 新标题\r\n\r\n新的正文");
+
+  assert.equal(nextMarkdown, "# 新标题\n\n新的正文");
+});
+
+test("applyDocumentEdit 内容未变化时保留原文引用值", () => {
+  const markdown = "# 标题\n\n正文";
+
+  assert.equal(applyDocumentEdit(markdown, markdown), markdown);
 });
